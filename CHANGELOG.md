@@ -1,5 +1,33 @@
 # Changes
 
+## 1.1.0 beta 3
+
+Security fixes: please update.
+
+### Security
+
+- Specially split (fragmented) packets could get past rules that name a
+  port, "Maximum protection" included.
+- If your rules could not be loaded at startup, the computer stayed
+  without a filter until the next restart and nothing said so. Mose now
+  keeps trying, uses a preset profile if yours cannot be read, and tells
+  you with a notification.
+
+### Fixed
+
+- "Delete profile" could switch to "No filter" while saying that the
+  active rules would not change. It now names the profile that takes over.
+- A dangerous rule is undone also when you close the countdown window or
+  quit Mose, not only when the time runs out.
+- Adding or changing a rule no longer replaces another one without
+  asking, and undoing it brings the old rule back.
+- Your registration is no longer lost when you plug in another network
+  adapter.
+- The x86_64, x86_gcc2 and ARM64 packages install on the official RenkuOS
+  builds, which refused beta 2.
+- `mose_firewall_ctl check` no longer says "protected" when there are no
+  rules or during a pause.
+
 ## 1.1.0 beta 2
 
 Security fixes: please update.
